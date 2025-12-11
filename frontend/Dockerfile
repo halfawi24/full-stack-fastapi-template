@@ -21,3 +21,7 @@ COPY --from=build-stage /app/dist/ /usr/share/nginx/html
 
 COPY ./nginx.conf /etc/nginx/conf.d/default.conf
 COPY ./nginx-backend-not-found.conf /etc/nginx/extra-conf.d/backend-not-found.conf
+
+RUN useradd -U -u 1000 appuser && \
+    chown -R 1000:1000 /usr/share/nginx/html /etc/nginx/conf.d /etc/nginx/extra-conf.d
+USER 1000
